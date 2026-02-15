@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ancient – Lineupok & Taktikák</title>
+  <link rel="stylesheet" href="style/aloldal.css">
+</head>
+<body>
+
+<header>
+  Ancient – Lineupok & Taktikák
+</header>
+
+<div class="container">
+
+  <a href="Fúrótaktikák.html" class="back-btn">← Vissza a mapokhoz</a>
+
+  <!-- TAB MENÜ -->
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('lineups')">Lineupok</button>
+    <button class="tab" onclick="showTab('tactics')">Taktikák</button>
+  </div>
+
+  <!-- LINEUPOK -->
+  <section id="lineups" class="tab-content active">
+
+    <!-- SZŰRŐ -->
+    <div class="filter-panel">
+      <div class="filter-group">
+        <span>Típus</span>
+        <button data-filter="smoke">Smoke</button>
+        <button data-filter="flash">Flash</button>
+        <button data-filter="molly">Molly</button>
+      </div>
+
+      <div class="filter-group">
+        <span>Side</span>
+        <button data-filter="t">T</button>
+        <button data-filter="ct">CT</button>
+      </div>
+
+      <button class="reset-btn">Összes</button>
+    </div>
+
+    <!-- LINEUP KÁRTYÁK -->
+    <div class="lineup-grid">
+
+      <!-- VIDEÓS LINEUP -->
+      <div class="card smoke t">
+        <span class="tag">Smoke</span>
+        <span class="tag">T</span>
+        <h2>CT Smoke</h2>
+
+        <video controls muted loop>
+          <source src="videok/mirage_ct_smoke.mp4" type="video/mp4">
+        </video>
+
+        <p>Ticket booth mellől, jump throw.</p>
+      </div>
+
+      <!-- GIFES LINEUP -->
+      <div class="card flash ct">
+        <span class="tag">Flash</span>
+        <span class="tag">CT</span>
+        <h2>Window Flash</h2>
+
+        <img src="videok/mirage_window.gif" alt="Window flash">
+
+        <p>Top mid, álló dobás.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAKTIKÁK -->
+  <section id="tactics" class="tab-content">
+
+    <div class="tactic-grid">
+
+      <div class="tactic-card">
+        <h2>A execute</h2>
+        <img src="kepek/mirage_a_exec.png">
+        <p>3 smoke, 1 flash, default split.</p>
+      </div>
+
+      <div class="tactic-card">
+        <h2>B retake</h2>
+        <img src="kepek/mirage_b_retake.png">
+        <p>CT crossfire + molly.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- JS -->
+<script>
+/* TAB váltás */
+function showTab(tabId) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+  document.querySelector(`[onclick="showTab('${tabId}')"]`).classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+/* SZŰRÉS */
+const activeFilters = new Set();
+
+document.querySelectorAll('[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('active');
+    activeFilters.has(btn.dataset.filter)
+      ? activeFilters.delete(btn.dataset.filter)
+      : activeFilters.add(btn.dataset.filter);
+    applyFilters();
+  });
+});
+
+document.querySelector('.reset-btn').addEventListener('click', () => {
+  activeFilters.clear();
+  document.querySelectorAll('.filter-panel button')
+    .forEach(b => b.classList.remove('active'));
+  applyFilters();
+});
+
+function applyFilters() {
+  document.querySelectorAll('.card').forEach(card => {
+    const show = [...activeFilters].every(f => card.classList.contains(f));
+    card.style.display = show ? 'block' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
